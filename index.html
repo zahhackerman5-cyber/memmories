@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Memories</title>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100vw;
+            text-align: center;
+            overflow: hidden;
+            transition: background-color 2s ease;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .message {
+            position: absolute;
+            transition: opacity 1.5s ease-in-out;
+            opacity: 0;
+            pointer-events: none;
+            width: 85%;
+            max-width: 700px;
+            z-index: 10;
+        }
+
+        .visible { opacity: 1 !important; pointer-events: auto !important; }
+
+        .emotional-para { 
+            font-size: clamp(1.1rem, 4.5vw, 1.3rem); 
+            line-height: 1.8; 
+            color: #f1f5f9; 
+            font-style: italic;
+            background: rgba(30, 41, 59, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        .volume-warning { 
+            color: #fcd34d; 
+            font-weight: bold; 
+            animation: pulse 1.5s infinite; 
+        }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+        .photo-display {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out; 
+            pointer-events: none;
+        }
+
+        .photo-display.visible { opacity: 1; }
+
+        .photo-display img {
+            max-width: 90vw;
+            max-height: 80vh;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            border: 4px solid #f8fafc;
+            object-fit: contain;
+        }
+
+        #start-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #0f172a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .btn { padding: 15px 30px; font-size: 1.1rem; font-weight: bold; border-radius: 12px; cursor: pointer; border: none; }
+        #yes-btn { background-color: #f8fafc; color: #0f172a; position: relative; left: -60px; z-index: 10; }
+        
+        #no-btn { 
+            background-color: #ef4444; 
+            color: white; 
+            position: absolute; 
+            left: calc(50% + 40px); 
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            z-index: 5;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="start-overlay">
+        <button class="btn" style="background: #38bdf8; color: white;" onclick="unlock()">Click to Start</button>
+    </div>
+
+    <audio id="bg-music"><source src="cupid.mp3" type="audio/mpeg"></audio>
+
+    <div class="container">
+        <div id="msg1" class="message"><h1>Hi i made this as just memories anddddd also cuz i was free</h1></div>
+        
+        <div id="msg2" class="message">
+            <h1>will u guys miss ur friends??</h1>
+            <div style="position:relative; width:100%; height:100px; margin-top:20px;">
+                <button id="yes-btn" class="btn" onclick="startSequence()">Yes</button>
+                <button id="no-btn" class="btn" onmouseover="moveBtn()" ontouchstart="moveBtn()">No</button>
+            </div>
+        </div>
+
+        <div id="msg3" class="message"><h1>AWWW ill miss u both so much!!</h1></div>
+        <div id="msg-vol" class="message"><h1 class="volume-warning">🔊 Turn your volume up...</h1></div>
+
+        <div id="msg-emotional" class="message">
+            <div class="emotional-para">
+                It’s hard to put into words how much you both mean to me. You’ve been my absolute rocks—the people I could lean on through every high and every single low. Having friends who care this much is rare, and honestly, I don't know what I'd do without you. Even though you're heading off on this journey to India, a piece of these memories stays here with me. Safe travels... I’m going to miss our bond more than anything. ✨
+            </div>
+        </div>
+
+        <div id="msg-remember" class="message"><h1>hope u atleast remember me ❤️❤️</h1></div>
+
+        <div id="photo1" class="photo-display"><img src="image_a330af.png"></div>
+        <div id="photo2" class="photo-display"><img src="Screenshot 2026-03-22 130036.png"></div>
+        <div id="photo3" class="photo-display"><img src="Screenshot 2026-03-22 130050.png"></div>
+        <div id="photo4" class="photo-display"><img src="Screenshot 2026-03-22 130101.png"></div>
+        <div id="photo5" class="photo-display"><img src="Screenshot 2026-03-22 130111.png"></div>
+        <div id="photo6" class="photo-display"><img src="Screenshot 2026-03-22 130122.png"></div>
+        <div id="photo7" class="photo-display"><img src="Screenshot 2026-03-22 130145.png"></div>
+        <div id="photo8" class="photo-display"><img src="Screenshot 2026-03-22 130155.png"></div>
+        <div id="photo9" class="photo-display"><img src="Screenshot 2026-03-22 130208.png"></div>
+        <div id="photo10" class="photo-display"><img src="Screenshot 2026-03-22 130223.png"></div>
+        <div id="photo11" class="photo-display"><img src="Screenshot 2026-03-22 130238.png"></div>
+        <div id="photo12" class="photo-display"><img src="Screenshot 2026-03-22 130247.png"></div>
+        <div id="photo13" class="photo-display"><img src="Screenshot 2026-03-22 130323.png"></div>
+        <div id="photo14" class="photo-display"><img src="Screenshot 2026-03-22 133527.png"></div>
+        <div id="photo15" class="photo-display"><img src="650792337_773447065837224_380531592071049133_n.jpg"></div>
+        <div id="photo16" class="photo-display"><img src="651066488_953223760720167_8902210985693059854_n.jpg"></div>
+        <div id="photo17" class="photo-display"><img src="650833856_1973130853412854_5583386305669580920_n.jpg"></div>
+        <div id="photo18" class="photo-display"><img src="614854296_887714017049074_772967494513610797_n.jpg"></div>
+        <div id="photo19" class="photo-display"><img src="651151039_940390345035701_6441244290777827970_n.jpg"></div>
+        <div id="photo20" class="photo-display"><img src="646774878_1098471365804570_1733494557900592528_n.jpg"></div>
+        <div id="photo21" class="photo-display"><img src="617553841_881046661570715_5843381847895236282_n.jpg"></div>
+        <div id="photo22" class="photo-display"><img src="631348547_1552582482508365_3044191711637838568_n.jpg"></div>
+        <div id="photo23" class="photo-display"><img src="655578232_4305326572947296_8441621975644486892_n.jpg"></div>
+        <div id="photo24" class="photo-display"><img src="653708596_1163067745829206_4837549062367833770_n.jpg"></div>
+        <div id="photo25" class="photo-display"><img src="651757016_1895992564367397_2257206968580083283_n.jpg"></div>
+        <div id="photo26" class="photo-display"><img src="650830418_2026929228171536_4359893675076701783_n.jpg"></div>
+        <div id="photo27" class="photo-display"><img src="607542800_1210557623993566_18068754553495588_n.jpg"></div>
+
+        <div id="msg-love" class="message"><h1>i love u all ❤️</h1></div>
+
+        <div id="final-msg" class="message">
+            <h1>Safe Travels! 🇮🇳</h1>
+            <p>Thanks for being there.</p>
+            <button class="btn" style="background:#38bdf8; color:white; margin-top:20px;" onclick="location.reload()">Watch Again</button>
+        </div>
+    </div>
+
+    <script>
+        const music = document.getElementById('bg-music');
+
+        function unlock() {
+            music.play().then(() => music.pause()).catch(() => {});
+            document.getElementById('start-overlay').style.display = 'none';
+            document.getElementById('msg1').classList.add('visible');
+            setTimeout(() => {
+                document.getElementById('msg1').classList.remove('visible');
+                setTimeout(() => document.getElementById('msg2').classList.add('visible'), 800);
+            }, 3000);
+        }
+
+        function moveBtn() {
+            const btn = document.getElementById('no-btn');
+            const x = (Math.random() * (window.innerWidth - 150)) - (window.innerWidth / 2);
+            const y = (Math.random() * (window.innerHeight - 150)) - (window.innerHeight / 2);
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        function stopMusicSmoothly() {
+            let fadeOut = setInterval(() => {
+                if (music.volume > 0.1) {
+                    music.volume -= 0.1;
+                } else {
+                    music.pause();
+                    clearInterval(fadeOut);
+                }
+            }, 200);
+        }
+
+        function startSequence() {
+            document.getElementById('msg2').classList.remove('visible');
+            music.currentTime = 45; // CHORUS START FOR CUPID
+            music.play();
+
+            setTimeout(() => {
+                document.getElementById('msg3').classList.add('visible');
+                setTimeout(() => {
+                    document.getElementById('msg3').classList.remove('visible');
+                    setTimeout(() => {
+                        document.getElementById('msg-vol').classList.add('visible');
+                        setTimeout(() => {
+                            document.getElementById('msg-vol').classList.remove('visible');
+                            setTimeout(() => {
+                                document.getElementById('msg-emotional').classList.add('visible');
+                                setTimeout(() => {
+                                    document.getElementById('msg-emotional').classList.remove('visible');
+                                    setTimeout(() => {
+                                        document.getElementById('msg-remember').classList.add('visible');
+                                        setTimeout(() => {
+                                            document.getElementById('msg-remember').classList.remove('visible');
+                                            document.body.style.backgroundColor = "#020617";
+                                            
+                                            let photoTime = 0;
+                                            for(let i=1; i<=27; i++) {
+                                                setTimeout(() => {
+                                                    if(i > 1) {
+                                                        setTimeout(() => {
+                                                            document.getElementById(`photo${i-1}`).classList.remove('visible');
+                                                        }, 1000);
+                                                    }
+                                                    document.getElementById(`photo${i}`).classList.add('visible');
+                                                    
+                                                    if(i === 27) {
+                                                        setTimeout(() => {
+                                                            document.getElementById('photo27').classList.remove('visible');
+                                                            document.getElementById('msg-love').classList.add('visible');
+                                                            
+                                                            setTimeout(() => {
+                                                                document.getElementById('msg-love').classList.remove('visible');
+                                                                stopMusicSmoothly(); 
+                                                                setTimeout(() => {
+                                                                    document.getElementById('final-msg').classList.add('visible');
+                                                                }, 800);
+                                                            }, 4000);
+                                                        }, 3000);
+                                                    }
+                                                }, photoTime);
+                                                photoTime += 2000; // Perfect beat match for Cupid
+                                            }
+                                        }, 4000);
+                                    }, 800);
+                                }, 9000);
+                            }, 800);
+                        }, 2500); 
+                    }, 800);
+                }, 2000);
+            }, 600);
+        }
+    </script>
+</body>
+</html>
